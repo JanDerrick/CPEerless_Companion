@@ -1,0 +1,5 @@
+streamlit>=1.40,<2
+google-genai>=1.30,<4
+supabase>=2.15,<3
+pymupdf>=1.24
+python-dotenv>=1.0
