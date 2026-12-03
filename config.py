@@ -16,7 +16,7 @@ except Exception:  # pragma: no cover - dotenv is optional at runtime
 
 from utils.helpers import decode_jwt_claims
 
-APP_NAME = "CPE Buddy"
+APP_NAME = "CPEerless Companion"
 APP_TAGLINE = "Your Computer Engineering learning companion"
 
 # Verify current stable IDs at https://ai.google.dev/gemini-api/docs/models
