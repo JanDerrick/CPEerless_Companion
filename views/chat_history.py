@@ -16,6 +16,9 @@ def _open(conv_id: str) -> None:
         st.session_state["flash_err"] = exc
         return
     msgs = [{"role": r["role"], "content": r["content"], "meta": r.get("metadata") or {}} for r in rows if r["role"] in ("user", "assistant")]
+    if not msgs:
+        st.session_state["flash_info"] = "That conversation has no saved messages, so there is nothing to open. You can delete it."
+        return
     goto("AI Learning Buddy", buddy_conv=conv_id, buddy_msgs=msgs)
 
 
@@ -34,6 +37,8 @@ def render() -> None:
     st.title("Chat History")
     if msg := st.session_state.pop("flash_ok", None):
         st.success(msg)
+    if msg := st.session_state.pop("flash_info", None):
+        st.info(msg)
     if err := st.session_state.pop("flash_err", None):
         show_error(err)
     try:
@@ -46,6 +51,7 @@ def render() -> None:
         return
     for c in convs:
         cols = st.columns([5, 1, 1])
-        cols[0].markdown(f"**{c['title']}**  \n<span class='cpe-badge'>{short_date(c['updated_at'])}</span>", unsafe_allow_html=False)
+        cols[0].markdown(f"**{c['title']}**")
+        cols[0].caption(short_date(c["updated_at"]))
         cols[1].button("Open", key=f"ch_open_{c['id']}", on_click=_open, args=(c["id"],))
         cols[2].button("Delete", key=f"ch_del_{c['id']}", on_click=_delete, args=(c["id"],))
