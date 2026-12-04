@@ -15,7 +15,7 @@ from views._common import activity_summary, goto, level_selector, record_activit
 
 
 def _new_conversation() -> None:
-    for key in ("buddy_conv", "buddy_msgs", "buddy_quiz"):
+    for key in ("buddy_conv", "buddy_msgs", "buddy_quiz", "buddy_failed"):
         st.session_state.pop(key, None)
 
 
@@ -34,9 +34,9 @@ def _persist(role: str, content: str, meta: dict, first_text: str) -> None:
         if not st.session_state.get("buddy_conv"):
             conv = conversations.create_conversation(db, user_id(), title_from_text(first_text))
             st.session_state["buddy_conv"] = conv["id"]
-        messages.add_message(db, user_id(), st.session_state["buddy_conv"], role, content, meta)
+        messages.add_message(db, st.session_state["buddy_conv"], user_id(), role, content, meta)
     except DatabaseError as exc:
-        st.warning(f"This message could not be saved to your history ({exc.user_message}). The chat will continue without saving.")
+        st.session_state["buddy_notice"] = f"This message could not be saved to your history ({exc.user_message}). The chat continues without saving."
 
 
 def _handle(prompt: str, level: str) -> None:
@@ -45,6 +45,7 @@ def _handle(prompt: str, level: str) -> None:
     except ValidationError as exc:
         show_error(exc)
         return
+    st.session_state.pop("buddy_failed", None)
     msgs = st.session_state.setdefault("buddy_msgs", [])
     history = [{"role": m["role"], "content": m["content"]} for m in msgs[-config.HISTORY_TURNS:]]
     first_text = msgs[0]["content"] if msgs else text
@@ -58,7 +59,11 @@ def _handle(prompt: str, level: str) -> None:
                 status.update(label="Something went wrong", state="error")
                 show_error(exc)
                 return
-            status.update(label="Done", state="complete")
+            answered = any(o.tool != "save_learning_output" for o in result.outputs) or result.blocked
+            status.update(label="Done" if answered else "Could not answer", state="complete" if answered else "error")
+    if not answered:   # nothing useful was produced: show the problem, but do NOT store it as an assistant reply
+        st.session_state["buddy_failed"] = {"q": text, "errors": result.errors or ["No answer was produced."]}
+        st.rerun()
     events = [{"step": e.step, "detail": e.detail, "status": e.status} for e in result.activity]
     first = next((o for o in result.outputs if o.tool != "save_learning_output"), None)
     meta = {"activity": events, "output_type": first.output_type if first else "Concept Explanation",
@@ -84,6 +89,8 @@ def render() -> None:
     st.caption("Ask about programming, electronics, digital logic, architecture and more. Paste code in a ``` block and I'll analyze it. "
                "Ask for several things at once (e.g. “explain, find errors, and give me 3 practice problems”).")
 
+    if notice := st.session_state.pop("buddy_notice", None):
+        st.warning(notice)
     msgs = st.session_state.get("buddy_msgs", [])
     for i, m in enumerate(msgs):
         with st.chat_message(m["role"]):
@@ -93,6 +100,13 @@ def render() -> None:
                 if st.button("💾 Save this answer", key=f"buddy_save_{i}"):
                     title = m["meta"].get("title") or title_from_text(m["content"], 60)
                     save_material(m["meta"].get("output_type", "Concept Explanation"), title, m["content"])
+    if failed := st.session_state.get("buddy_failed"):
+        with st.chat_message("user"):
+            st.markdown(failed["q"])
+        with st.chat_message("assistant"):
+            st.error("I couldn't answer that just now.\n\n" + "\n".join(f"- {e}" for e in failed["errors"]))
+            st.caption("This question was not added to your history. Try again in a moment.")
+            st.button("🔁 Try again", key="buddy_retry", on_click=_follow_up, args=(failed["q"],))
     if msgs and msgs[-1]["role"] == "assistant":
         for j, q in enumerate(msgs[-1]["meta"].get("follow_ups", [])[:3]):
             st.button(f"↪ {q}", key=f"buddy_fu_{len(msgs)}_{j}", on_click=_follow_up, args=(q,))
