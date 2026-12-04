@@ -1,4 +1,4 @@
-"""CPE Buddy entry point:  streamlit run app.py
+"""CPEerless Companion entry point:  streamlit run app.py
 
 Why `views/` and not `pages/`: Streamlit auto-builds a public multipage menu from a `pages/` folder, which would bypass
 our login gate. A custom `views/` package keeps every page behind authentication.

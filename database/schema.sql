@@ -1,5 +1,5 @@
 -- =====================================================================
--- CPE Buddy database schema (Supabase PostgreSQL)
+-- CPEerless Companion database schema (Supabase PostgreSQL)
 -- Run this whole file once in: Supabase Dashboard -> SQL Editor -> New query.
 -- It is idempotent: safe to run again.
 -- =====================================================================

@@ -1,4 +1,4 @@
-# 🎓 CPE Buddy (CPEerless Companion)
+# 🎓 CPEerless Companion
 
 An agentic, AI-powered learning companion for **Computer Engineering students**. It teaches students *how* to understand
 problems instead of just handing out answers.
@@ -38,7 +38,7 @@ PyMuPDF · in-memory BM25 retrieval · deployable on Streamlit Community Cloud.
    `GEMINI_API_KEY`, `SUPABASE_URL` and `SUPABASE_ANON_KEY` (*Project Settings → API*; use the **public anon/publishable** key, never the
    service-role/secret key. The app refuses to start if it detects one).
 9. **Run:** `streamlit run app.py` → open <http://localhost:8501>, create an account, and log in.
-10. **GitHub:** `git init`, `git add .`, `git commit -m "CPE Buddy"`, create an empty GitHub repo, then `git remote add origin <url>` and
+10. **GitHub:** `git init`, `git add .`, `git commit -m "CPEerless Companion"`, create an empty GitHub repo, then `git remote add origin <url>` and
     `git push -u origin main`. The `.gitignore` already excludes `.env` and `secrets.toml`.
 11. **Deploy:** <https://share.streamlit.io> → *Create app* → pick your repo, branch `main`, main file `app.py`.
 12. **Cloud secrets:** *Advanced settings → Secrets*, paste the contents of your `secrets.toml`. In Supabase set *Authentication → URL

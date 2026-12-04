@@ -1,4 +1,4 @@
-# CPE Buddy: Development, Deployment and Execution Guide
+# CPEerless Companion: Development, Deployment and Execution Guide
 
 This guide takes you from an empty machine to a running local app, explains how the code is organised so you can extend it, and
 walks through deploying it on Streamlit Community Cloud. Short version: [README.md](README.md).
@@ -95,7 +95,7 @@ Do these once after setup. They double as a manual integration test of the live 
    Expect a **Confirmed** syntax error on line 1 tagged "verified by Python parser", and original vs. suggested code shown separately.
 3. Switch to *Trace My Code* with valid code. Expect a variable table labelled **"reasoned walkthrough, not a real run"**.
 4. **AI Learning Buddy:** ask *"Explain this code, find errors, and give me 3 practice problems"* with code in a ``` block.
-   Open **What CPE Buddy did** to see the plan and each tool step. Press 💾 to save an answer.
+   Open **What CPEerless Companion did** to see the plan and each tool step. Press 💾 to save an answer.
 5. **Digital Logic → Boolean lab:** `A + A'B` → minimal SOP `A + B`.
 6. **PDF Learning Assistant:** upload a text-based lecture PDF → *Key definitions*, then ask a question. Citations look like `[file.pdf, p. 3]`.
    A scanned (image-only) PDF should produce an OCR message.
@@ -184,9 +184,9 @@ Cover those with section 3 and `database/rls_check.sql`.
 1. **Push to GitHub** (never commit secrets):
    ```bash
    git init && git add . && git status      # confirm .env and secrets.toml are NOT listed
-   git commit -m "CPE Buddy"
+   git commit -m "CPEerless Companion"
    git branch -M main
-   git remote add origin https://github.com/<you>/cpe-buddy.git
+   git remote add origin https://github.com/<you>/cpeerless-companion.git
    git push -u origin main
    ```
 2. Go to <https://share.streamlit.io> → sign in with GitHub → **Create app** → *Deploy a public app from GitHub*

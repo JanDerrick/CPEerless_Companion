@@ -1,4 +1,4 @@
-"""Central configuration for CPE Buddy.
+"""Central configuration for CPEerless Companion.
 
 Values are read from Streamlit secrets first (Streamlit Community Cloud), then from
 environment variables or a local .env file. No secret is hard-coded anywhere.

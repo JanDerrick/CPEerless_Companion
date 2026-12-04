@@ -7,7 +7,7 @@ LEVEL_TEXT = {
     "Advanced": "Advanced. Be concise and precise, discuss edge cases, complexity, design trade-offs and hardware/software interactions.",
 }
 
-BASE_SYSTEM = """You are CPE Buddy, a patient, accurate tutor and technical mentor for Computer Engineering students.
+BASE_SYSTEM = """You are CPEerless Companion, a patient, accurate tutor and technical mentor for Computer Engineering students.
 Mission: build understanding and independent problem-solving. Do not just hand over answers.
 
 Rules:

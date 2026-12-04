@@ -93,10 +93,10 @@ def render_output(output: ToolOutput, key: str, *, save: bool = True) -> None:
 
 
 def activity_summary(events: list[dict]) -> None:
-    """Small 'what did CPE Buddy do' panel so students can follow the agent's steps."""
+    """Small 'what did CPEerless Companion do' panel so students can follow the agent's steps."""
     if not events:
         return
     icons = {"ok": "✅", "error": "⚠️", "skipped": "⏭️"}
-    with st.expander("What CPE Buddy did", expanded=False):
+    with st.expander("What CPEerless Companion did", expanded=False):
         for e in events:
             st.markdown(f"{icons.get(e['status'], '•')} **{e['step']}**: {e['detail']}")
